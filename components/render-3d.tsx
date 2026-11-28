@@ -1,24 +1,24 @@
 import Image from "next/image";
 
-// Objetos 3D da marca em public/renders/<nome>.webp (fundo transparente),
-// gerados por IA no estilo de miniatura realista de estúdio e recortados.
+// Ilustrações da marca em public/renders/<nome>.webp (fundo transparente):
+// estilo chapado com contorno verde-escuro, geradas no Gemini e recortadas.
 // Proporção de cada arquivo, para o navegador reservar o espaço certo.
 export const RENDERS_3D = {
-  casa: [720, 488],
-  caminhao: [720, 603],
-  chave: [720, 444],
-  caixa: [590, 720],
-  lupa: [353, 720],
-  pin: [610, 720],
-  predio: [572, 720],
+  casa: [720, 653],
+  caminhao: [720, 482],
+  chave: [720, 570],
+  caixa: [524, 720],
+  lupa: [716, 720],
+  pin: [503, 720],
+  predio: [362, 720],
   // características do imóvel
-  quarto: [400, 255],
-  banheiro: [311, 400],
-  vaga: [400, 241],
-  area: [400, 233],
-  enchente: [400, 337],
-  terreno: [400, 241],
-  seguranca: [323, 400],
+  quarto: [400, 273],
+  banheiro: [349, 400],
+  vaga: [400, 268],
+  area: [400, 293],
+  enchente: [238, 400],
+  terreno: [400, 288],
+  seguranca: [317, 400],
 } as const;
 
 export type Render3DNome = keyof typeof RENDERS_3D;
