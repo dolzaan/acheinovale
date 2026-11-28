@@ -41,3 +41,6 @@ body:has(.home-preview){background:#fff}body:has(.home-preview) .site-header{bac
 @media(max-width:680px){.home-preview .modern-search-panel .redesign-tabs a .render-3d{width:26px;height:26px}}
 @media(prefers-reduced-motion:reduce){.home-preview .render-3d{animation:none!important;transition:none!important}
 .home-preview .redesign-tabs a:hover .render-3d,.home-preview .market-category-grid>a:hover>.market-render{transform:none}}
+
+/* Card verde de Imóveis: contorno creme tipo adesivo para os detalhes verdes da ilustração não sumirem no fundo */
+.home-preview .market-category-grid>a:first-child>.market-render{filter:drop-shadow(3px 0 0 #fff9ec) drop-shadow(-3px 0 0 #fff9ec) drop-shadow(0 3px 0 #fff9ec) drop-shadow(0 -3px 0 #fff9ec)}
