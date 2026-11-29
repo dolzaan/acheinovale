@@ -1,0 +1,7 @@
+/* Cabeçalho igual em todas as páginas (mesmas medidas da home) */
+.site-header .brand__image { width: 116px; }
+@media (min-width: 1001px) {
+  .site-header { height: 72px; min-height: 0; }
+  .header-inner { min-height: 0; }
+}
+.header-actions .button { box-shadow: none; border-radius: 8px; }
