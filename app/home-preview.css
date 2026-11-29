@@ -42,5 +42,6 @@ body:has(.home-preview){background:#fff}body:has(.home-preview) .site-header{bac
 @media(prefers-reduced-motion:reduce){.home-preview .render-3d{animation:none!important;transition:none!important}
 .home-preview .redesign-tabs a:hover .render-3d,.home-preview .market-category-grid>a:hover>.market-render{transform:none}}
 
-/* Card verde de Imóveis: contorno creme tipo adesivo para os detalhes verdes da ilustração não sumirem no fundo */
-.home-preview .market-category-grid>a:first-child>.market-render{filter:drop-shadow(3px 0 0 #fff9ec) drop-shadow(-3px 0 0 #fff9ec) drop-shadow(0 3px 0 #fff9ec) drop-shadow(0 -3px 0 #fff9ec)}
+/* Cards do Explore o Vale equilibrados: os dois claros, texto verde-escuro e ilustrações com o mesmo respiro */
+.home-preview .market-category-grid>a:first-child{background:linear-gradient(120deg,#f1f5f0,#dfeadf);color:#1d402d}
+@media(min-width:681px){.home-preview .market-category-grid>a>.market-render{height:calc(100% - 28px);bottom:14px;right:16px}}
