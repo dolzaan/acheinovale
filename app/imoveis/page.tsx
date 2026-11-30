@@ -377,10 +377,11 @@ export default async function PropertiesPage({ searchParams, prettyPath = false 
     </nav> : null}
     {showSeoCopy ? <section className="catalog-seo-copy" aria-labelledby="catalog-seo-guide">
       <h2 id="catalog-seo-guide">{purpose === "RENT" ? "Aluguel" : "Compra"} de imóveis {seoPlace}</h2>
+      <p>{resultCount > 0 ? `Atualmente há ${formatCount(resultCount, "imóvel", "imóveis")} ${purpose === "RENT" ? "para alugar" : "à venda"} ${seoPlace}.` : `Ainda não há anúncios ${purpose === "RENT" ? "de aluguel" : "de venda"} ${seoPlace}. Crie um alerta para receber novos imóveis por e-mail.`}</p>
       <p>Compare casas, apartamentos, kitnets e outros imóveis {purpose === "RENT" ? "disponíveis para aluguel" : "à venda"} {seoPlace}. Os anúncios reúnem preço, fotos, características e localização para facilitar sua busca.</p>
       <p>Ao encontrar uma opção interessante, você pode falar diretamente com o anunciante pelo WhatsApp. Antes de negociar ou fazer pagamentos, confira os dados do imóvel e siga as orientações de segurança do Achei no Vale.</p>
     </section> : null}
-    <CityDiscovery category="imoveis" currentSlug={selectedCity?.slug} />
+    <CityDiscovery category="imoveis" currentSlug={selectedCity?.slug} purpose={explicitPurpose === "RENT" ? "aluguel" : explicitPurpose === "SALE" ? "venda" : undefined} />
   </div></main><MobileNav citySlug={selectedCity?.slug}/></>;
 }
 
