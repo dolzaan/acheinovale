@@ -32,11 +32,11 @@ const getSitemapData = unstable_cache(async () => {
       orderBy: { updatedAt: "desc" },
     }),
   ]);
-  // Páginas por finalidade e bairro só entram quando têm anúncios ativos.
+  // Catálogos municipais incluem todo anúncio ativo; apenas URLs de bairros exigem revisão concluída.
   const [catalogGroups, freighters] = await Promise.all([
     prisma.property.groupBy({
       by: ["cityId", "purpose", "neighborhoodId"],
-      where: { status: "ACTIVE", city: { isActive: true }, neighborhood: { needsReview: false } },
+      where: { status: "ACTIVE", city: { isActive: true } },
     }),
     prisma.freighterProfile.findMany({
       where: { status: "ACTIVE" },
@@ -46,7 +46,7 @@ const getSitemapData = unstable_cache(async () => {
   ]);
   const [neighborhoods, advertisers] = await Promise.all([
     prisma.neighborhood.findMany({
-      where: { id: { in: [...new Set(catalogGroups.map(group => group.neighborhoodId))] } },
+      where: { id: { in: [...new Set(catalogGroups.map(group => group.neighborhoodId))] }, needsReview: false },
       select: { id: true, slug: true },
     }),
     // Perfis de corretor e imobiliária com pelo menos um imóvel ativo.
@@ -69,7 +69,7 @@ const getSitemapData = unstable_cache(async () => {
     properties: properties.map(({ updatedAt, ...property }) => ({ ...property, updatedAt: updatedAt.toISOString() })),
     freighters: freighters.map(({ updatedAt, ...freighter }) => ({ ...freighter, updatedAt: updatedAt.toISOString() })),
   };
-}, ["sitemap-data-v2"], { revalidate: 60 * 60, tags: [PUBLIC_LISTINGS_TAG, PUBLIC_LOCATIONS_TAG] });
+}, ["sitemap-data-v3"], { revalidate: 60 * 60, tags: [PUBLIC_LISTINGS_TAG, PUBLIC_LOCATIONS_TAG] });
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { cities, properties, catalogGroups, neighborhoods, freighters, advertiserSlugs } = await getSitemapData();
@@ -86,6 +86,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   return [
     { url: SITE_URL, changeFrequency: "daily", priority: 1 },
+    { url: `${SITE_URL}/cidades`, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/imoveis`, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/freteiros`, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/anuncie`, changeFrequency: "monthly", priority: 0.6 },
