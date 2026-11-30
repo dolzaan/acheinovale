@@ -16,10 +16,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { cidade, finalidade } = await params;
   const city = isPurposeSlug(finalidade) ? await getCatalogCity(cidade) : null;
   if (!city || !isPurposeSlug(finalidade)) return {};
-  const words = purposeWords(finalidade);
-  const title = `Imóveis ${words.title} em ${city.name}, SC | Achei no Vale`;
+  const title = finalidade === "aluguel"
+    ? `Aluguel em ${city.name} - SC | Casas e apartamentos | Achei no Vale`
+    : `Imóveis à venda em ${city.name} - SC | Achei no Vale`;
   const description = finalidade === "aluguel"
-    ? `Encontre casas, apartamentos e imóveis para alugar em ${city.name}. Veja fotos, preços, bairros e fale direto com o anunciante.`
+    ? `Procurando aluguel em ${city.name}, SC? Confira casas, apartamentos e outros imóveis, compare preços e bairros ou crie um alerta de novos anúncios.`
     : `Encontre casas, apartamentos e terrenos à venda em ${city.name}. Veja fotos, preços, bairros e fale direto com o anunciante.`;
   const canonical = `${SITE_URL}${propertyCatalogPath(city.slug, finalidade)}`;
   return { title, description, alternates: { canonical }, openGraph: { title, description, url: canonical, type: "website" } };
