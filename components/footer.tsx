@@ -11,7 +11,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div><Logo light/><p>Encontre perto. Resolva no Vale.<br/>Feito no Alto Vale do Itajaí.</p><a className="footer-social" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={`Instagram do Achei no Vale: @${INSTAGRAM_HANDLE} (abre em nova aba)`}><InstagramIcon size={20}/><span>@{INSTAGRAM_HANDLE}</span></a>{isReachConfigured() && <NewsletterForm/>}</div>
-        <div><strong>Explorar</strong><SavedCityLink href="/imoveis">Imóveis</SavedCityLink><SavedCityLink href="/freteiros">Freteiros</SavedCityLink><Link href="/publicar">Anunciar grátis</Link><Link href="/anuncie">Para imobiliárias</Link></div>
+        <div><strong>Explorar</strong><SavedCityLink href="/imoveis">Imóveis</SavedCityLink><Link prefetch={false} href="/cidades">Imóveis por cidade</Link><SavedCityLink href="/freteiros">Freteiros</SavedCityLink><Link href="/publicar">Anunciar grátis</Link><Link href="/anuncie">Para imobiliárias</Link></div>
         <div><strong>Ajuda</strong><Link href="/seguranca">Segurança</Link><Link href="/ajuda">Central de ajuda</Link><Link href="/contato">Fale conosco</Link></div>
       </div>
       <div className="container footer-bottom">
