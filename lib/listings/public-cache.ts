@@ -189,6 +189,38 @@ export function getCitiesWithListings(category: "imoveis" | "freteiros") {
   return loadPublicData(`cities-with-listings:${category}`, () => getCachedCitiesWithListings(category), () => []);
 }
 
+// Diretório regional: duas consultas agrupadas, sem consultar o banco cidade por cidade.
+const getCachedPropertyCityDirectory = unstable_cache(
+  async () => measureServerOperation("city.property_directory", async () => {
+    const [cities, groups] = await Promise.all([
+      prisma.city.findMany({
+        where: { isActive: true },
+        select: { id: true, name: true, slug: true, stateCode: true },
+        orderBy: { name: "asc" },
+      }),
+      prisma.property.groupBy({
+        by: ["cityId", "purpose"],
+        where: { status: "ACTIVE", city: { isActive: true } },
+        _count: { _all: true },
+      }),
+    ]);
+    const counts = new Map(groups.map(group => [`${group.cityId}:${group.purpose}`, group._count._all]));
+    return cities.map(city => ({
+      name: city.name, slug: city.slug, stateCode: city.stateCode,
+      rentals: counts.get(`${city.id}:RENT`) ?? 0,
+      sales: counts.get(`${city.id}:SALE`) ?? 0,
+    }));
+  }),
+  ["property-city-directory-v1"],
+  { revalidate: PUBLIC_DATA_REVALIDATE_SECONDS, tags: [PUBLIC_LISTINGS_TAG, PUBLIC_LOCATIONS_TAG] },
+);
+
+export function getPropertyCityDirectory() {
+  return loadPublicData<Awaited<ReturnType<typeof getCachedPropertyCityDirectory>>>(
+    "property-city-directory", getCachedPropertyCityDirectory, () => [],
+  );
+}
+
 const getCachedHomeListings = unstable_cache(
   async (cityId: string) => measureServerOperation("home.public_listings", async () => {
     // Duas consultas em paralelo cabem no pool de 2 conexões (lib/db.ts).
