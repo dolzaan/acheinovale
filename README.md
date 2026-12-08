@@ -22,3 +22,4 @@ Abra `http://localhost:3000`.
 
 Consulte `docs/ARQUITETURA_MVP.md` para o recorte, as rotas e a sequência recomendada.
 Para conectar o backend, siga `docs/SUPABASE_SETUP.md`.
+Para gerar o app Android, veja `docs/APP_ANDROID.md`.

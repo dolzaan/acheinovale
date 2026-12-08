@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Achei no Vale</string>
+    <string name="title_activity_main">Achei no Vale</string>
+    <string name="package_name">com.acheinovale.app</string>
+    <string name="custom_url_scheme">com.acheinovale.app</string>
+</resources>
