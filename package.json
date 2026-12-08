@@ -14,9 +14,15 @@
     "db:migrate:dev": "prisma migrate dev",
     "db:migrate:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "test": "vitest run"
+    "test": "vitest run",
+    "app:assets": "node scripts/app-assets.mjs && npx @capacitor/assets generate --android --assetPath capacitor/assets --iconBackgroundColor \"#fff9ec\" --splashBackgroundColor \"#fff9ec\" --splashBackgroundColorDark \"#fff9ec\"",
+    "app:sync": "cap sync android",
+    "app:open": "cap open android"
   },
   "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capgo/capacitor-social-login": "^9.0.2",
     "@fontsource-variable/plus-jakarta-sans": "^5.2.8",
     "@prisma/client": "^6.19.1",
     "@supabase/ssr": "^0.12.4",
@@ -34,6 +40,7 @@
     "tus-js-client": "4.3.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
     "@types/leaflet": "^1.9.12",
     "@types/node": "^24.10.4",
     "@types/nodemailer": "^8.0.2",

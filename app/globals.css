@@ -928,3 +928,4 @@ button { cursor: pointer; }
 .save-search__details p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .save-search .checkbox-field { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .save-search .button { justify-self: start; }
+.google-sign-in__native { width: 100%; max-width: 400px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; border: 1px solid #dadce0; border-radius: 4px; background: #fff; color: #1f1f1f; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity .2s; }.google-sign-in__native:disabled { opacity: .55; cursor: default; }
