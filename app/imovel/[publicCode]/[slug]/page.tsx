@@ -28,6 +28,7 @@ import { formatFloodLevel } from "@/lib/listings/flood-level";
 import { propertyCostLines } from "@/lib/listings/property-costs";
 import { ADVERTISER_KIND_LABELS, advertiserDisplayName, advertiserUrl, isProfessionalAdvertiser } from "@/lib/listings/advertiser";
 import { jsonLd } from "@/lib/seo/json-ld";
+import { ListingStatusTimeline } from "@/components/listing-status-timeline";
 
 type Props = {
   params: Promise<{ publicCode: string; slug: string }>;
@@ -145,6 +146,7 @@ export default async function PropertyPage({ params, searchParams }: Props) {
               Prévia do proprietário — este anúncio ainda não está visível publicamente.
             </div>
           ) : null}
+          {viewer?.id === property.ownerId ? <ListingStatusTimeline listing={property} variant="full" /> : null}
 
           {property.images.length || property.videos.length ? (
             <PropertyGallery

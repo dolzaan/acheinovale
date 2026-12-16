@@ -22,6 +22,7 @@ import { SITE_URL } from "@/lib/site";
 import { reportFreighter } from "../../actions";
 import { formatCount, formatRating } from "@/lib/format";
 import { jsonLd } from "@/lib/seo/json-ld";
+import { ListingStatusTimeline } from "@/components/listing-status-timeline";
 
 type Props = {
   params: Promise<{ publicCode: string; slug: string }>;
@@ -126,6 +127,7 @@ export default async function FreighterPage({ params, searchParams }: Props) {
               Prévia do proprietário — este perfil ainda não está visível publicamente.
             </div>
           ) : null}
+          {viewer?.id === freighter.userId ? <ListingStatusTimeline listing={freighter} variant="full" /> : null}
 
           {freighter.images.length ? (
             <PropertyGallery

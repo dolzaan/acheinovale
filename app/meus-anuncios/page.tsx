@@ -10,6 +10,7 @@ import { freighterUrl, propertyUrl } from "@/lib/listings/urls";
 import { availabilityDeadline, needsAvailabilityConfirmation } from "@/lib/listings/availability";
 import { archiveProperty, confirmPropertyAvailability, pauseFreighter, pauseProperty } from "./actions";
 import { ownerCanTogglePause } from "@/lib/listings/owner-status";
+import { ListingStatusTimeline } from "@/components/listing-status-timeline";
 
 const statusLabel = { DRAFT: "Rascunho", PENDING: "Em análise", ACTIVE: "Ativo", PAUSED: "Pausado", REJECTED: "Rejeitado", ARCHIVED: "Arquivado" } as const;
 
@@ -77,6 +78,7 @@ export default async function MyListingsPage({ searchParams }: Props) {
                     <span className={`status-pill status-pill--${property.status.toLowerCase()}`}>{statusLabel[property.status]}</span>
                     <h2>{property.title}</h2>
                     <p>{property.city.name} · {property.purpose === "RENT" ? "Aluguel" : "Venda"} · Código {property.publicCode.toUpperCase()}</p>
+                    <ListingStatusTimeline listing={property} />
                     {property.status === "ACTIVE" || property.status === "PAUSED" ? <div className="manager-metrics"><span><strong>{metricsByProperty.get(property.id)?.views ?? 0}</strong> visualizações</span><span><strong>{metricsByProperty.get(property.id)?.whatsappClicks ?? 0}</strong> contatos no WhatsApp</span><small>Últimos {METRICS_DAYS} dias</small></div> : null}
                     {property.status === "ACTIVE" && needsAvailabilityConfirmation(property) ? (
                       <form className="manager-card__availability" action={confirmPropertyAvailability}>
@@ -103,6 +105,7 @@ export default async function MyListingsPage({ searchParams }: Props) {
                     <span className={`status-pill status-pill--${freighter.status.toLowerCase()}`}>{statusLabel[freighter.status]}</span>
                     <h2>{freighter.displayName}</h2>
                     <p>Freteiro · {freighter.city.name} · Código {freighter.publicCode.toUpperCase()}</p>
+                    <ListingStatusTimeline listing={freighter} />
                     <div className="manager-metrics"><span><strong>{metricTotals.views}</strong> visualizações</span><span><strong>{metricTotals.whatsappClicks}</strong> contatos no WhatsApp</span><small>Últimos {METRICS_DAYS} dias</small></div>
                     <ModerationFeedback note={freighter.moderationNote} />
                   </div>
