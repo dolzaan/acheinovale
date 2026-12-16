@@ -245,3 +245,47 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .footer-grid a.footer-social { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 0; color: var(--brand-gold); font-weight: 700; }
 .footer-grid a.footer-social:hover { color: white; }
 .advertise-contact p a { color: var(--brand-gold); font-weight: 700; text-decoration: underline; }
+
+/* Linha do tempo do anúncio (enviado → em análise → aprovado → no ar) */
+.status-timeline { --tl-done: var(--brand-green); --tl-current: var(--brand-gold); --tl-error: var(--brand-terracotta); --tl-idle: #cfc8b8; }
+.status-timeline__steps { margin: 0; padding: 0; list-style: none; }
+.status-timeline__dot { position: relative; z-index: 1; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 22px; height: 22px; border: 2px solid var(--tl-idle); border-radius: 999px; color: white; background: var(--brand-cream); }
+.status-timeline__dot svg { width: 13px; height: 13px; }
+.status-timeline__step--done .status-timeline__dot { border-color: var(--tl-done); background: var(--tl-done); }
+.status-timeline__step--current .status-timeline__dot { border-color: var(--tl-current); background: var(--brand-gold-soft); box-shadow: 0 0 0 4px rgba(228,160,48,.22); }
+.status-timeline__step--current .status-timeline__dot::after { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--tl-current); }
+.status-timeline__step--error .status-timeline__dot { border-color: var(--tl-error); background: var(--tl-error); }
+.status-timeline__step--paused .status-timeline__dot { border-color: #7d8781; background: #7d8781; }
+.status-timeline__body { display: flex; flex-direction: column; min-width: 0; }
+.status-timeline__body strong { color: var(--brand-green); font-size: 12px; font-weight: 850; line-height: 1.3; }
+.status-timeline__step--upcoming .status-timeline__body strong { color: #9a917e; font-weight: 700; }
+.status-timeline__step--error .status-timeline__body strong { color: var(--brand-terracotta); }
+.status-timeline__body time { color: #857c69; font-size: 11px; }
+.status-timeline__body small { margin-top: 3px; color: #6f6652; font-size: 12px; line-height: 1.5; }
+.status-timeline__step--error .status-timeline__body small { padding: 8px 10px; border-radius: 9px; color: #8d412b; background: var(--brand-terracotta-soft); }
+.status-timeline__hint { margin: 8px 0 0 !important; color: #6f6652 !important; font-size: 12px !important; }
+
+/* Compacta: faixa horizontal, com a linha ligando as bolinhas */
+.status-timeline--compact { margin-top: 14px; }
+.status-timeline--compact .status-timeline__steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.status-timeline--compact .status-timeline__step { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-right: 8px; }
+.status-timeline--compact .status-timeline__step:not(:last-child)::before { content: ""; position: absolute; top: 10px; left: 22px; right: 0; height: 2px; background: var(--tl-idle); }
+.status-timeline--compact .status-timeline__step--done:not(:last-child)::before { background: var(--tl-done); }
+
+/* Completa: vertical, dentro do anúncio */
+.status-timeline--full { margin-bottom: 16px; padding: 20px 22px; border: 1px solid var(--brand-line); border-radius: 16px; background: white; }
+.status-timeline__headline { margin: 0 0 16px; font-size: 17px; }
+.status-timeline--full .status-timeline__step { position: relative; display: flex; gap: 12px; padding-bottom: 18px; }
+.status-timeline--full .status-timeline__step:last-child { padding-bottom: 0; }
+.status-timeline--full .status-timeline__step:not(:last-child)::before { content: ""; position: absolute; top: 22px; bottom: 0; left: 10px; width: 2px; background: var(--tl-idle); }
+.status-timeline--full .status-timeline__step--done:not(:last-child)::before { background: var(--tl-done); }
+.status-timeline--full .status-timeline__body strong { font-size: 14px; }
+
+@media (max-width: 520px) {
+  .status-timeline--compact .status-timeline__body strong { font-size: 11px; }
+  .status-timeline--compact .status-timeline__body time { font-size: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .status-timeline__step--current .status-timeline__dot { animation: status-timeline-pulse 1.8s ease-in-out infinite; }
+}
+@keyframes status-timeline-pulse { 50% { box-shadow: 0 0 0 7px rgba(228,160,48,.08); } }
